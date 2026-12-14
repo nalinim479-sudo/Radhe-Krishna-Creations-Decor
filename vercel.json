@@ -2,6 +2,5 @@
     "github": {
         "silent": true
     },
-    "installCommand": "if [ \"$VERCEL_GIT_COMMIT_REF\" = \"drafts\" ]; then exit 0; else npm install; fi",
-    "buildCommand": "if [ \"$VERCEL_GIT_COMMIT_REF\" = \"drafts\" ]; then exit 0; else npm run build; fi"
+    "ignoreCommand": "if [ \"$VERCEL_GIT_COMMIT_REF\" = \"drafts\" ]; then exit 0; else exit 1; fi"
 }
