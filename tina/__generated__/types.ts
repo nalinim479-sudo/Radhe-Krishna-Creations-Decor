@@ -7,13 +7,13 @@
     })
     return str
   }
-  export type Maybe<T> = T | null;
-export type InputMaybe<T> = Maybe<T>;
-export type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
-export type MakeOptional<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]?: Maybe<T[SubKey]> };
-export type MakeMaybe<T, K extends keyof T> = Omit<T, K> & { [SubKey in K]: Maybe<T[SubKey]> };
-export type MakeEmpty<T extends { [key: string]: unknown }, K extends keyof T> = { [_ in K]?: never };
+  import type { TinaMarkdownContent } from 'tinacms/dist/rich-text';
+/** Internal type. DO NOT USE DIRECTLY. */
+type Exact<T extends { [key: string]: unknown }> = { [K in keyof T]: T[K] };
+/** Internal type. DO NOT USE DIRECTLY. */
 export type Incremental<T> = T | { [P in keyof T]?: P extends ' $fragmentName' | '__typename' ? T[P] : never };
+export type Maybe<T> = T | null;
+export type InputMaybe<T> = Maybe<T>;
 /** All built-in and custom scalars, mapped to their actual values */
 export type Scalars = {
   ID: { input: string; output: string; }
@@ -24,6 +24,8 @@ export type Scalars = {
   /** References another document, used as a foreign key */
   Reference: { input: any; output: any; }
   JSON: { input: any; output: any; }
+  /** A rich-text document, renderable by TinaMarkdown */
+  RichText: { input: TinaMarkdownContent; output: TinaMarkdownContent; }
 };
 
 export type SystemInfo = {
@@ -189,7 +191,7 @@ export type Homepage = Node & Document & {
   heroDescription?: Maybe<Scalars['String']['output']>;
   featuredSectionTitle?: Maybe<Scalars['String']['output']>;
   aboutHeadline?: Maybe<Scalars['String']['output']>;
-  aboutText?: Maybe<Scalars['JSON']['output']>;
+  aboutText?: Maybe<Scalars['RichText']['output']>;
   ctaHeadline?: Maybe<Scalars['String']['output']>;
   ctaText?: Maybe<Scalars['String']['output']>;
   id: Scalars['ID']['output'];
@@ -376,7 +378,7 @@ export type HomepageMutation = {
   heroDescription?: InputMaybe<Scalars['String']['input']>;
   featuredSectionTitle?: InputMaybe<Scalars['String']['input']>;
   aboutHeadline?: InputMaybe<Scalars['String']['input']>;
-  aboutText?: InputMaybe<Scalars['JSON']['input']>;
+  aboutText?: InputMaybe<Scalars['RichText']['input']>;
   ctaHeadline?: InputMaybe<Scalars['String']['input']>;
   ctaText?: InputMaybe<Scalars['String']['input']>;
 };
@@ -390,47 +392,101 @@ export type ProductMutation = {
   featured?: InputMaybe<Scalars['Boolean']['input']>;
 };
 
-export type HomepagePartsFragment = { __typename: 'Homepage', heroHeadline?: string | null, heroDescription?: string | null, featuredSectionTitle?: string | null, aboutHeadline?: string | null, aboutText?: any | null, ctaHeadline?: string | null, ctaText?: string | null };
+export type StringFilter = {
+  startsWith?: string | null | undefined;
+  eq?: string | null | undefined;
+  exists?: boolean | null | undefined;
+  in?: Array<string | null | undefined> | null | undefined;
+};
 
-export type ProductPartsFragment = { __typename: 'Product', title: string, price: number, category?: string | null, description?: string | null, images?: Array<string | null> | null, featured?: boolean | null };
+export type RichTextFilter = {
+  startsWith?: string | null | undefined;
+  eq?: string | null | undefined;
+  exists?: boolean | null | undefined;
+};
+
+export type HomepageFilter = {
+  heroHeadline?: StringFilter | null | undefined;
+  heroDescription?: StringFilter | null | undefined;
+  featuredSectionTitle?: StringFilter | null | undefined;
+  aboutHeadline?: StringFilter | null | undefined;
+  aboutText?: RichTextFilter | null | undefined;
+  ctaHeadline?: StringFilter | null | undefined;
+  ctaText?: StringFilter | null | undefined;
+};
+
+export type NumberFilter = {
+  lt?: number | null | undefined;
+  lte?: number | null | undefined;
+  gte?: number | null | undefined;
+  gt?: number | null | undefined;
+  eq?: number | null | undefined;
+  exists?: boolean | null | undefined;
+  in?: Array<number | null | undefined> | null | undefined;
+};
+
+export type ImageFilter = {
+  startsWith?: string | null | undefined;
+  eq?: string | null | undefined;
+  exists?: boolean | null | undefined;
+  in?: Array<string | null | undefined> | null | undefined;
+};
+
+export type BooleanFilter = {
+  eq?: boolean | null | undefined;
+  exists?: boolean | null | undefined;
+};
+
+export type ProductFilter = {
+  title?: StringFilter | null | undefined;
+  price?: NumberFilter | null | undefined;
+  category?: StringFilter | null | undefined;
+  description?: StringFilter | null | undefined;
+  images?: ImageFilter | null | undefined;
+  featured?: BooleanFilter | null | undefined;
+};
+
+export type HomepagePartsFragment = { __typename: 'Homepage', heroHeadline: string | null, heroDescription: string | null, featuredSectionTitle: string | null, aboutHeadline: string | null, aboutText: TinaMarkdownContent | null, ctaHeadline: string | null, ctaText: string | null };
+
+export type ProductPartsFragment = { __typename: 'Product', title: string, price: number, category: string | null, description: string | null, images: Array<string | null> | null, featured: boolean | null };
 
 export type HomepageQueryVariables = Exact<{
-  relativePath: Scalars['String']['input'];
+  relativePath: string;
 }>;
 
 
-export type HomepageQuery = { __typename?: 'Query', homepage: { __typename: 'Homepage', id: string, heroHeadline?: string | null, heroDescription?: string | null, featuredSectionTitle?: string | null, aboutHeadline?: string | null, aboutText?: any | null, ctaHeadline?: string | null, ctaText?: string | null, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } };
+export type HomepageQuery = { homepage: { __typename: 'Homepage', id: string, heroHeadline: string | null, heroDescription: string | null, featuredSectionTitle: string | null, aboutHeadline: string | null, aboutText: TinaMarkdownContent | null, ctaHeadline: string | null, ctaText: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } };
 
 export type HomepageConnectionQueryVariables = Exact<{
-  before?: InputMaybe<Scalars['String']['input']>;
-  after?: InputMaybe<Scalars['String']['input']>;
-  first?: InputMaybe<Scalars['Float']['input']>;
-  last?: InputMaybe<Scalars['Float']['input']>;
-  sort?: InputMaybe<Scalars['String']['input']>;
-  filter?: InputMaybe<HomepageFilter>;
+  before?: string | null | undefined;
+  after?: string | null | undefined;
+  first?: number | null | undefined;
+  last?: number | null | undefined;
+  sort?: string | null | undefined;
+  filter?: HomepageFilter | null | undefined;
 }>;
 
 
-export type HomepageConnectionQuery = { __typename?: 'Query', homepageConnection: { __typename?: 'HomepageConnection', totalCount: number, pageInfo: { __typename?: 'PageInfo', hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges?: Array<{ __typename?: 'HomepageConnectionEdges', cursor: string, node?: { __typename: 'Homepage', id: string, heroHeadline?: string | null, heroDescription?: string | null, featuredSectionTitle?: string | null, aboutHeadline?: string | null, aboutText?: any | null, ctaHeadline?: string | null, ctaText?: string | null, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } | null } | null> | null } };
+export type HomepageConnectionQuery = { homepageConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Homepage', id: string, heroHeadline: string | null, heroDescription: string | null, featuredSectionTitle: string | null, aboutHeadline: string | null, aboutText: TinaMarkdownContent | null, ctaHeadline: string | null, ctaText: string | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } | null } | null> | null } };
 
 export type ProductQueryVariables = Exact<{
-  relativePath: Scalars['String']['input'];
+  relativePath: string;
 }>;
 
 
-export type ProductQuery = { __typename?: 'Query', product: { __typename: 'Product', id: string, title: string, price: number, category?: string | null, description?: string | null, images?: Array<string | null> | null, featured?: boolean | null, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } };
+export type ProductQuery = { product: { __typename: 'Product', id: string, title: string, price: number, category: string | null, description: string | null, images: Array<string | null> | null, featured: boolean | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } };
 
 export type ProductConnectionQueryVariables = Exact<{
-  before?: InputMaybe<Scalars['String']['input']>;
-  after?: InputMaybe<Scalars['String']['input']>;
-  first?: InputMaybe<Scalars['Float']['input']>;
-  last?: InputMaybe<Scalars['Float']['input']>;
-  sort?: InputMaybe<Scalars['String']['input']>;
-  filter?: InputMaybe<ProductFilter>;
+  before?: string | null | undefined;
+  after?: string | null | undefined;
+  first?: number | null | undefined;
+  last?: number | null | undefined;
+  sort?: string | null | undefined;
+  filter?: ProductFilter | null | undefined;
 }>;
 
 
-export type ProductConnectionQuery = { __typename?: 'Query', productConnection: { __typename?: 'ProductConnection', totalCount: number, pageInfo: { __typename?: 'PageInfo', hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges?: Array<{ __typename?: 'ProductConnectionEdges', cursor: string, node?: { __typename: 'Product', id: string, title: string, price: number, category?: string | null, description?: string | null, images?: Array<string | null> | null, featured?: boolean | null, _sys: { __typename?: 'SystemInfo', filename: string, basename: string, hasReferences?: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } | null } | null> | null } };
+export type ProductConnectionQuery = { productConnection: { totalCount: number, pageInfo: { hasPreviousPage: boolean, hasNextPage: boolean, startCursor: string, endCursor: string }, edges: Array<{ cursor: string, node: { __typename: 'Product', id: string, title: string, price: number, category: string | null, description: string | null, images: Array<string | null> | null, featured: boolean | null, _sys: { filename: string, basename: string, hasReferences: boolean | null, breadcrumbs: Array<string>, path: string, relativePath: string, extension: string } } | null } | null> | null } };
 
 export const HomepagePartsFragmentDoc = gql`
     fragment HomepageParts on Homepage {
@@ -631,7 +687,7 @@ export const ExperimentalGetTinaClient = () =>
   getSdk(
     generateRequester(
       createClient({
-        url: "http://localhost:4001/graphql",
+        url: "https://content.tinajs.io/4.1/content/1dbcea2a-4d68-482f-94ef-fea385ca2683/github/drafts",
         queries,
       })
     )
@@ -643,5 +699,7 @@ export const queries = (
   const requester = generateRequester(client)
   return getSdk(requester)
 }
+
+export type { Exact };
 
   
